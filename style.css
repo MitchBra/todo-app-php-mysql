@@ -1,0 +1,224 @@
+ /* ===== Estilos globais ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #121212; /* Preto escuro */
+    color: #E0E0E0; /* Cinza claro para textos */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* ===== Títulos ===== */
+h1 {
+    color: #9B59B6; /* Roxo escuro */
+    margin-bottom: 20px;
+}
+
+/* ===== Formulários ===== */
+form {
+    background-color: #1F1B24; /* Roxo quase preto */
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(155, 89, 182, 0.5);
+    width: 100%;
+    max-width: 400px;
+    margin-bottom: 20px;
+}
+
+form label {
+    display: block;
+    margin-bottom: 5px;
+    color: #E0E0E0;
+}
+
+form input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: none;
+    border-radius: 5px;
+    background-color: #2C2A36; /* Roxo escuro */
+    color: #E0E0E0;
+}
+
+form input::placeholder {
+    color: #B0B0B0;
+}
+
+form button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    background-color: #9B59B6;
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+form button:hover {
+    background-color: #7D3C98; /* Roxo mais escuro no hover */
+}
+
+/* ===== Links ===== */
+a {
+    color: #9B59B6;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+a:hover {
+    color: #7D3C98;
+}
+
+/* ===== Lista de tarefas ===== */
+ul#lista-tarefas {
+    list-style: none;
+    width: 100%;
+    max-width: 600px;
+}
+
+ul#lista-tarefas li {
+    background-color: #1F1B24;
+    margin-bottom: 10px;
+    padding: 15px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 0 8px rgba(155, 89, 182, 0.3);
+    /* Animação de entrada consolidada aqui */
+    animation: fadeIn 0.4s ease-out;
+}
+
+ul#lista-tarefas li span {
+    flex-grow: 1;
+    margin-right: 10px;
+}
+
+/* ===== Botões da lista ===== */
+ul#lista-tarefas .botoes-acao button {
+    margin-left: 5px;
+    padding: 5px 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    background-color: #9B59B6;
+    color: #fff;
+    transition: background-color 0.3s;
+}
+
+ul#lista-tarefas .botoes-acao button:hover {
+    background-color: #7D3C98;
+}
+
+/* ===== Estilo para Tarefa Concluída ===== */
+ul#lista-tarefas li.concluida span {
+    text-decoration: line-through;
+    color: #888;
+}
+
+/* ===== Estilos para o Modo de Edição Inline (NOVO) ===== */
+ul#lista-tarefas li.editing span,
+ul#lista-tarefas li.editing .botoes-acao {
+    display: none; /* Esconde o texto e os botões de ação originais */
+}
+
+ul#lista-tarefas li .form-edicao {
+    display: none; /* O formulário de edição começa escondido */
+    width: 100%;
+    align-items: center;
+    gap: 10px;
+}
+
+ul#lista-tarefas li.editing .form-edicao {
+    display: flex; /* Mostra o formulário quando em modo de edição */
+}
+
+ul#lista-tarefas li .form-edicao input {
+    flex-grow: 1;
+    padding: 8px;
+    border: 1px solid #9B59B6;
+    border-radius: 5px;
+    background-color: #2C2A36;
+    color: #E0E0E0;
+    font-size: 1rem;
+}
+
+ul#lista-tarefas li .form-edicao button {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    background-color: #9B59B6;
+    color: #fff;
+}
+
+/* ===== Animação e Botão Sair ===== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+a.logout-button {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #9B59B6;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    transition: transform 0.2s ease-in-out;
+}
+
+a.logout-button:hover {
+    background-color: #7D3C98;
+    transform: scale(1.05);
+}
+
+/* ===== Card inicial e Responsividade (mantidos como estavam) ===== */
+.card-inicial {
+    background-color: #1F1B24;
+    padding: 40px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 0 15px rgba(155, 89, 182, 0.5);
+    max-width: 400px;
+    width: 90%;
+    margin: 100px auto;
+}
+.card-inicial h1 { font-size: 1.8rem; }
+.card-inicial p { font-size: 1rem; margin-bottom: 25px; }
+.botoes-inicial { display: flex; justify-content: center; gap: 15px; }
+.botoes-inicial a.btn { padding: 10px 20px; background-color: #9B59B6; color: white; border-radius: 5px; font-weight: bold; text-decoration: none; transition: background-color 0.3s; }
+.botoes-inicial a.btn:hover { background-color: #7D3C98; }
+
+@media (max-width: 600px) {
+    form, ul#lista-tarefas {
+        width: 90%;
+    }
+    .botoes-inicial {
+        flex-direction: column;
+    }
+    .botoes-inicial a.btn {
+        width: 100%;
+        text-align: center;
+    }
